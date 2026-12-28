@@ -1,0 +1,116 @@
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1360 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: system_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 1277663 linear super 2048
+------------------------
+  Name: system_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_ext_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 826015 linear super 1280000
+------------------------
+  Name: system_ext_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 1432287 linear super 2107392
+------------------------
+  Name: vendor_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: product_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 3480335 linear super 3540992
+------------------------
+  Name: product_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: odm_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 22943 linear super 7022592
+------------------------
+  Name: odm_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: vendor_dlkm_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 22687 linear super 7047168
+------------------------
+  Name: vendor_dlkm_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+  Name: system_dlkm_a
+  Group: group_unisoc_a
+  Attributes: readonly
+  Extents:
+    0 .. 679 linear super 7071744
+------------------------
+  Name: system_dlkm_b
+  Group: group_unisoc_b
+  Attributes: readonly
+  Extents:
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 1279712: system_a (1277664 sectors)
+super: 1280000 .. 2106016: system_ext_a (826016 sectors)
+super: 2107392 .. 3539680: vendor_a (1432288 sectors)
+super: 3540992 .. 7021328: product_a (3480336 sectors)
+super: 7022592 .. 7045536: odm_a (22944 sectors)
+super: 7047168 .. 7069856: vendor_dlkm_a (22688 sectors)
+super: 7071744 .. 7072424: system_dlkm_a (680 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 5872025600 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: group_unisoc_a
+  Maximum size: 5867831296 bytes
+  Flags: none
+------------------------
+  Name: group_unisoc_b
+  Maximum size: 5867831296 bytes
+  Flags: none
+------------------------

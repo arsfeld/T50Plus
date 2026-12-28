@@ -1,0 +1,8 @@
+(bootloader) Identifier token:
+
+(bootloader) <redacted-hex>
+
+(bootloader) <redacted-hex>
+
+OKAY [  0.001s]
+Finished. Total time: 0.001s

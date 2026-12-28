@@ -1,0 +1,15 @@
+product: product:  
+unlocked: unlocked:  
+secure: secure:  
+current-slot: current-slot: a 
+slot-count: slot-count: 2 
+is-userspace: is-userspace: no 
+max-download-size: max-download-size: 0x8000000 
+version-bootloader: version-bootloader:  
+version-baseband: version-baseband:  
+serialno: serialno: <redacted> 
+hw-revision: hw-revision:  
+battery-voltage: battery-voltage:  
+off-mode-charge: off-mode-charge:  
+FAILED (remote: 'Not implement.')
+fastboot: error: Command failed
