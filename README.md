@@ -309,6 +309,18 @@ Notes:
 
 Full recipe and recovery details: [`../gsi-attempt/WORKING-PROCEDURE.md`](../gsi-attempt/WORKING-PROCEDURE.md).
 
+### Latest Android version that can run (2026-12-31)
+
+**Android 17 (LineageOS 24.0 GSI)** is the newest and fits: `eyzner/LineageOS-GSI`
+release `lineage-24.0-20261210` (security patch 2026-12-01), arm64 A/B
+system-as-root, one universal image with Vanilla/microG/GApps chosen in the
+setup wizard (plus a Unisoc IMS/VoLTE option). Raw sizes: EROFS 2161.7 MiB,
+EXT4 2977.4 MiB — both fit the 4.37 GiB max `system_a` (the EROFS one even fits
+with `product_a` kept). Google's own Android 17 GSI (build `CP2A.260605.012`)
+also exists but is developer-oriented and GMS-only. Caveat: unofficial GSIs are
+not CTS-approved (Play Store may be uncertified) and the vendor is Android 13
+(4-version gap), so verify stability before relying on it daily.
+
 ## GSI upgrade attempt — findings (historical, 2026-09)
 
 > Kept for the record. Resolved by the working procedure above: the failure was
