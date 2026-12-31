@@ -265,7 +265,56 @@ Restore `vbmeta_a` from the verified backup
 
 ---
 
-## GSI upgrade attempt — findings (status: not yet working)
+## GSI upgrade — WORKING procedure (verified 2026-12-31)
+
+**Result:** Teclast T50HD boots **LineageOS 22.2 (Android 15 QPR2) GApps GSI**
+(`LineageOS-22.2_treble_arm64_bgN.img`, arm64-ab), unlocked, slot `a`, with
+Play Store and GMS. Cold boot ~55 s.
+
+**Why the earlier attempts failed:** they flashed `vbmeta_a` with
+`--disable-verity --disable-verification` (`flags=3`). Unisoc's bootloader
+rejects a signature-invalid vbmeta in the chain *regardless of unlock state*
+(documented for the same UMS9230 platform on the JamboPhone JP1:
+<https://gist.github.com/foxy1402/831dd73bb1d2514f952126b5fb5d7da5>).
+With all **stock signed vbmetas untouched**, the GSI boots fine — the AVB
+hashtree mismatch on an unlocked device just yields orange state, no dm-verity.
+**Never flash any vbmeta partition on this device.**
+
+**Procedure** (from fastbootd; use platform-tools **34**, not 37 — v37's
+`getvar`/fetch path is broken against this fastbootd):
+
+```
+adb reboot fastboot                     # boots userspace fastbootd
+fastboot delete-logical-partition product_a   # only needed for the GApps image
+fastboot resize-logical-partition system_a 3277869056   # = GApps image size
+fastboot flash system LineageOS-22.2_treble_arm64_bgN.img
+fastboot erase metadata
+fastboot -w                             # wipes userdata (cache error is harmless)
+fastboot reboot
+```
+
+Notes:
+- `system_a` can only grow to ~2.77 GiB while `product_a` exists; the GApps
+  image (3.13 GiB) needs `product_a` removed. That's safe: under a GSI,
+  `/product` comes from the GSI rootfs and stock `product_a` is never mounted.
+  The vanilla image (2.45 GiB) fits with `product_a` kept.
+- Resize must be explicit: `fastboot flash system`'s auto-resize tries to
+  `fetch super`, which fastbootd refuses on user builds ("Fetch is not allowed
+  on user build"). Pre-resizing avoids that path.
+- If fastboot `getvar` replies look shifted/garbled after a killed fastboot
+  process, reset the USB link on the host:
+  `echo 0 > /sys/bus/usb/devices/5-1/authorized; sleep 2; echo 1 > .../authorized`.
+- Bootloader logs are available from BootROM via `spd_dump`: read `uboot_log`
+  (LK ring buffer) and `sysdumpdb` (panic/reset reason).
+
+Full recipe and recovery details: [`../gsi-attempt/WORKING-PROCEDURE.md`](../gsi-attempt/WORKING-PROCEDURE.md).
+
+## GSI upgrade attempt — findings (historical, 2026-09)
+
+> Kept for the record. Resolved by the working procedure above: the failure was
+> the modified `vbmeta_a` (`flags=3`), not VINTF, `product_a`, or version gap.
+> The "remaining unknowns" below are therefore answered; boot logs are also
+> readable via `uboot_log`/`sysdumpdb` from BootROM.
 
 Goal: install a maintained Android GSI with Google apps newer than stock
 Android 14. Teclast has no newer firmware for this model, so a GSI is the only
