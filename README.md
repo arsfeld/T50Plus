@@ -309,17 +309,28 @@ Notes:
 
 Full recipe and recovery details: [`../gsi-attempt/WORKING-PROCEDURE.md`](../gsi-attempt/WORKING-PROCEDURE.md).
 
-### Latest Android version that can run (2026-12-31)
+### Latest Android version that can run: Android 17 (2026-12-31)
 
-**Android 17 (LineageOS 24.0 GSI)** is the newest and fits: `eyzner/LineageOS-GSI`
-release `lineage-24.0-20261210` (security patch 2026-12-01), arm64 A/B
-system-as-root, one universal image with Vanilla/microG/GApps chosen in the
-setup wizard (plus a Unisoc IMS/VoLTE option). Raw sizes: EROFS 2161.7 MiB,
-EXT4 2977.4 MiB — both fit the 4.37 GiB max `system_a` (the EROFS one even fits
-with `product_a` kept). Google's own Android 17 GSI (build `CP2A.260605.012`)
-also exists but is developer-oriented and GMS-only. Caveat: unofficial GSIs are
-not CTS-approved (Play Store may be uncertified) and the vendor is Android 13
-(4-version gap), so verify stability before relying on it daily.
+**Verified running: Android 17 / LineageOS 24.0 with GApps** — `eyzner/LineageOS-GSI`
+release `lineage-24.0-20261104`, asset `LINEAGEOS24-GAPPS-EROFS.img.xz`
+(EROFS, 2171.4 MiB raw, arm64 A/B system-as-root). Play Store + GMS are baked
+in and reboots are clean (~55 s).
+
+```
+fastboot resize-logical-partition system_a 2300000000
+fastboot flash system LINEAGEOS24-GAPPS-EROFS.img
+fastboot erase metadata && fastboot -w && fastboot reboot
+```
+
+**Avoid the newer 2026-12-10 "universal" build on this device:** it boots once
+but every reboot fails with `init_user0_failed` ("need to wipe userdata") —
+its `00-fix-metadata.sh` tmpfs-overlays `/metadata` (hiding the real metadata
+partition, so `/data`'s metadata-encryption key is lost on reboot) — and it
+contains no GApps payload (`/product/etc/gsi_payloads` has only microg + ims).
+Google's own Android 17 GSI (build `CP2A.260605.012`) also exists but is
+developer-oriented and GMS-only. Caveat: unofficial GSIs are not CTS-approved
+(Play Store may show the device uncertified); vendor is Android 13
+(4-version gap), VoLTE untested.
 
 ## GSI upgrade attempt — findings (historical, 2026-09)
 
