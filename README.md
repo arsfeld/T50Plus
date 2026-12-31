@@ -332,6 +332,19 @@ developer-oriented and GMS-only. Caveat: unofficial GSIs are not CTS-approved
 (Play Store may show the device uncertified); vendor is Android 13
 (4-version gap), VoLTE untested.
 
+**Post-flash setup used here:** disabled the LineageOS apps
+(`pm disable-user --user 0 org.lineageos.{recorder,jelly,twelve,aperture,etar,glimpse,audiofx,camelot,backgrounds,profiles,canvas,mediatek.incallservice}`,
+`me.phh.treble.app`, Seedvault, Calyx contacts backup); installed Google apps
+from Play Store (Chrome, Maps, YouTube, Photos, Drive, Gmail, Contacts,
+Messages, Phone, Files, Gboard, Clock, Calculator, Keep, YouTube Music —
+Google Calendar failed in Play Store and was sideloaded from APKPure); disabled
+the AOSP duplicates (`com.android.{contacts,messaging,dialer,deskclock,calculator2,gallery3d}`);
+set Gboard as IME. Pixel Launcher 17 installs but crashes as a user app
+(hidden/privileged framework APIs, `NoSuchFieldError: EGL_CONTEXT_PRIORITY_HIGH_IMG`)
+— it needs a system/priv-app install (Magisk module or rebuilt image).
+Lawnchair 16 beta (`app.lawnchair`, GitHub) was used as the rootless Pixel-style
+home instead.
+
 ## GSI upgrade attempt — findings (historical, 2026-09)
 
 > Kept for the record. Resolved by the working procedure above: the failure was
